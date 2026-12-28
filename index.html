@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>مسیریاب دایرکت V2Ray</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a73e8'/%3E%3Cpath d='M18 33h19m0 0-7-7m7 7-7 7M46 20v24' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap)" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#fff; --s1:#f8f9fa; --s2:#f1f3f4; --acc:#e8f0fe; --dng-bg:#fce8e6; --wrn-bg:#fef7e0;
+      --ink:#1f1f1f; --muted:#5f6368; --subtle:#80868b; --pri:#1a73e8; --pri-h:#1557b0; --pri-ink:#fff;
+      --dng:#c5221f; --wrn:#b06000; --ok:#137333; --bd:#dadce0; --bd-s:#bdc1c6;
+      --snk-bg:#202124; --snk-ink:#f1f3f4; --snk-act:#8ab4f8;
+      --sans:"Vazirmatn",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+    }
+    [data-theme="dark"] {
+      --bg:#131314; --s1:#1e1f20; --s2:#282a2c; --acc:#1e3a5f; --dng-bg:#3c1e1e; --wrn-bg:#3a2e14;
+      --ink:#e3e3e3; --muted:#9aa0a6; --subtle:#757b80; --pri:#8ab4f8; --pri-h:#aecbfa; --pri-ink:#0b192c;
+      --dng:#f28b82; --wrn:#fdd663; --ok:#81c995; --bd:#3c4043; --bd-s:#5f6368;
+      --snk-bg:#e3e3e3; --snk-ink:#1f1f1f; --snk-act:#1a73e8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.6}
+    body{display:flex;flex-direction:column;min-height:100vh}
+    button,input,textarea{font-family:inherit;color:inherit}
+    button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+    .app-bar{height:56px;padding:0 20px;border-bottom:1px solid var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:40}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;flex-shrink:0}
+    .brand-title{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand-tag{font-size:12px;font-weight:500;color:var(--ok);padding:2px 8px;border-radius:999px;border:1px solid var(--bd);white-space:nowrap}
+    .bar-actions{display:flex;align-items:center;gap:8px}
+    .btn{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:transparent;font-size:13px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;user-select:none;white-space:nowrap}
+    .btn:hover{background:var(--s2)}
+    .btn-primary{background:var(--pri);border-color:var(--pri);color:var(--pri-ink);font-weight:600}
+    .btn-primary:hover{background:var(--pri-h);border-color:var(--pri-h)}
+    .btn-icon{width:36px;padding:0}
+    .btn-hold{position:relative;overflow:hidden;color:var(--dng)}
+    .btn-hold .fill{position:absolute;inset:0;background:var(--dng-bg);transform:scaleX(0);transform-origin:right center;pointer-events:none}
+    .btn-hold span{position:relative;z-index:1}
+    .ribbon{border-bottom:1px solid var(--bd);background:var(--s1);padding:10px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+    .preset-group,.stats-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+    .chip{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--muted);font-size:13px;font-weight:500;cursor:pointer}
+    .chip:hover{color:var(--ink);background:var(--s2)}
+    .chip.active{background:var(--acc);border-color:var(--pri);color:var(--pri);font-weight:600}
+    .stat-pill{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+    .stat-pill strong{font-family:var(--mono);color:var(--ink);font-weight:600}
+    .stat-pill.clickable{cursor:pointer;border-color:var(--bd-s)}
+    .stat-pill.warn strong{color:var(--wrn)}
+    .workspace{flex:1;display:grid;grid-template-columns:1fr;min-height:0}
+    @media(min-width:960px){.workspace{grid-template-columns:1fr 1fr}.pane-input{border-left:1px solid var(--bd)}}
+    @media(max-width:959px){.pane-input{border-bottom:1px solid var(--bd)}}
+    .pane{display:flex;flex-direction:column;min-height:460px;position:relative;background:var(--bg)}
+    .pane-head{min-height:48px;padding:8px 18px;border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+    .pane-title{font-size:13.5px;font-weight:600}
+    .tabs{display:inline-flex;background:var(--s2);padding:3px;border-radius:8px;gap:2px}
+    .tab-btn{height:28px;padding:0 12px;border:none;border-radius:6px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:500;cursor:pointer}
+    .tab-btn.active{background:var(--bg);color:var(--ink);font-weight:600}
+    .timer-track{height:2px;width:100%}
+    .timer-bar{height:100%;width:0%;background:var(--pri);transition:width .1s linear}
+    .pane-body{flex:1;display:flex;flex-direction:column;position:relative;min-height:0}
+    textarea.editor{flex:1;width:100%;min-height:360px;border:none;resize:none;outline:none;padding:18px 20px;background:transparent;font-size:14.5px;line-height:1.75}
+    textarea.editor::placeholder{color:var(--subtle)}
+    textarea.editor-output{direction:ltr;text-align:left;font-family:var(--mono);font-size:13.5px;line-height:1.7;white-space:pre;overflow:auto}
+    .drop-overlay{position:absolute;inset:12px;border:2px dashed var(--pri);border-radius:12px;background:var(--acc);color:var(--pri);display:none;place-items:center;font-size:15px;font-weight:600;pointer-events:none;z-index:10}
+    .pane-input.dragging .drop-overlay{display:grid}
+    .manager-view{flex:1;display:none;flex-direction:column;min-height:360px;max-height:calc(100vh - 230px)}
+    .manager-view.active{display:flex}
+    .manager-search{padding:10px 18px;border-bottom:1px solid var(--bd);display:flex}
+    .search-input{flex:1;height:34px;padding:0 12px;border:1px solid var(--bd);border-radius:8px;background:var(--s1);font-size:13px}
+    .domain-list,.drawer-list{flex:1;overflow-y:auto;list-style:none}
+    .domain-row{padding:8px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .domain-row:hover{background:var(--s1)}
+    .domain-name{direction:ltr;font-family:var(--mono);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .row-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .mode-tag{height:26px;padding:0 8px;border-radius:6px;border:1px solid var(--bd);background:var(--s1);font-family:var(--mono);font-size:11.5px;color:var(--pri);cursor:pointer}
+    .mode-tag.full{color:var(--wrn);border-color:var(--wrn);background:var(--wrn-bg)}
+    .del-btn{width:26px;height:26px;border:none;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+    .del-btn:hover{background:var(--dng-bg);color:var(--dng)}
+    .empty-state{padding:40px 20px;text-align:center;color:var(--muted);font-size:13.5px}
+    .pane-foot{min-height:48px;padding:8px 18px;border-top:1px solid var(--bd);background:var(--s1);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+    .toggles{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+    .toggle-label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+    .toggle-label input{width:15px;height:15px;accent-color:var(--pri);cursor:pointer}
+    .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:60}
+    .drawer-backdrop.open{display:block}
+    .drawer{position:fixed;top:0;left:0;bottom:0;width:min(380px,92vw);background:var(--bg);border-right:1px solid var(--bd);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .2s;z-index:61}
+    .drawer.open{transform:translateX(0)}
+    .drawer-head{height:56px;padding:0 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between}
+    .snackbar{position:fixed;bottom:20px;right:20px;min-height:46px;max-width:min(460px,calc(100vw - 40px));padding:10px 16px;border-radius:8px;background:var(--snk-bg);color:var(--snk-ink);font-size:13.5px;display:flex;align-items:center;justify-content:space-between;gap:16px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:80}
+    .snackbar.show{opacity:1;transform:translateY(0);pointer-events:auto}
+    .snack-undo{border:none;background:transparent;color:var(--snk-act);font-weight:600;font-size:13px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h11M12 7l5 5-5 5M19 5v14"/></svg>
+      </div>
+      <h1 class="brand-title">مسیریاب دایرکت V2Ray</h1>
+      <span class="brand-tag">آفلاین</span>
+    </div>
+    <div class="bar-actions">
+      <button id="btn-sample" class="btn" type="button">نمونه تست</button>
+      <button id="btn-theme" class="btn btn-icon" type="button" title="تغییر تم" aria-label="تغییر تم">◐</button>
+      <button id="btn-reset" class="btn btn-hold" type="button" title="برای پاکسازی کامل ۱ ثانیه نگه دارید">
+        <div class="fill" id="reset-fill"></div><span>نگه دارید: ریست</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="ribbon">
+    <div class="preset-group">
+      <button class="chip active" type="button" data-preset="v2rayng">v2rayNG / v2rayN</button>
+      <button class="chip" type="button" data-preset="xray-json">Xray JSON</button>
+      <button class="chip" type="button" data-preset="clash">Clash / Sing-box</button>
+      <button class="chip" type="button" data-preset="pair">جفت (domain: + خام)</button>
+      <button class="chip" type="button" data-preset="raw">فقط خام</button>
+    </div>
+    <div class="stats-strip">
+      <span class="stat-pill">یکتا: <strong id="stat-unique">۰</strong></span>
+      <span class="stat-pill">تکراری ردشده: <strong id="stat-dup">۰</strong></span>
+      <button id="btn-open-blocked" class="stat-pill clickable warn" type="button">فیلترشده: <strong id="stat-blocked">۰</strong></button>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <section class="pane pane-input" id="pane-input">
+      <div class="pane-head">
+        <div class="pane-title">متن، لینک، JSON یا فایل متنی</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="timer-label" style="font-size:12px;color:var(--muted)">پیست فوری / تایپ با Ctrl+Enter</span>
+          <button id="btn-add-pending" class="btn btn-primary" type="button" style="height:30px;padding:0 12px;font-size:12.5px;display:none">افزودن (<span id="pending-count">۰</span>)</button>
+        </div>
+      </div>
+      <div class="timer-track"><div class="timer-bar" id="timer-bar"></div></div>
+      <div class="pane-body">
+        <textarea id="input-area" class="editor" spellcheck="false" placeholder="لینک‌ها، متن فارسی، JSON یا لیست سایت‌ها را اینجا پیست کنید یا فایل را رها کنید."></textarea>
+        <div class="drop-overlay">فایل متنی یا JSON را اینجا رها کنید</div>
+      </div>
+      <div class="pane-foot">
+        <div class="toggles">
+          <label class="toggle-label"><input type="checkbox" id="opt-subdomains" /><span>حفظ زیردامنه‌ها</span></label>
+          <label class="toggle-label"><input type="checkbox" id="opt-geosite" /><span>افزودن geosite:ir</span></label>
+          <label class="toggle-label"><input type="checkbox" id="opt-autowipe" checked /><span>پاکسازی ورودی بعد از ۱۰ ثانیه</span></label>
+        </div>
+        <button id="btn-clear-input" class="btn" type="button" style="height:30px;padding:0 10px;font-size:12px">پاک کردن ورودی</button>
+      </div>
+    </section>
+
+    <section class="pane pane-output">
+      <div class="pane-head">
+        <div class="tabs">
+          <button class="tab-btn active" id="tab-code" type="button">خروجی آماده</button>
+          <button class="tab-btn" id="tab-list" type="button">مدیریت دامنه‌ها</button>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button id="btn-copy" class="btn btn-primary" type="button">کپی خروجی</button>
+          <button id="btn-download" class="btn btn-icon" type="button" title="دانلود فایل">↓</button>
+        </div>
+      </div>
+      <div class="pane-body">
+        <textarea id="output-area" class="editor editor-output" spellcheck="false" placeholder="// دامنه‌های استخراج‌شده اینجا نمایش داده می‌شوند..."></textarea>
+        <div class="manager-view" id="manager-view">
+          <div class="manager-search"><input id="search-domains" class="search-input" type="search" placeholder="جستجو در دامنه‌ها..." /></div>
+          <ul class="domain-list" id="domain-list"></ul>
+        </div>
+      </div>
+      <div class="pane-foot">
+        <span id="output-summary">۰ دامنه یکتا</span>
+        <div class="toggles">
+          <label class="toggle-label" id="wrap-comma"><input type="checkbox" id="opt-comma" checked /><span>کاما در انتهای سطرها</span></label>
+          <span style="color:var(--subtle)">جدیدترین‌ها در بالا</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="blocked-drawer">
+    <div class="drawer-head">
+      <strong style="font-size:14.5px">موارد فیلترشده (قابل بازیابی)</strong>
+      <button id="btn-close-drawer" class="btn btn-icon" type="button">✕</button>
+    </div>
+    <ul class="drawer-list" id="blocked-list"></ul>
+  </aside>
+
+  <div class="snackbar" id="snackbar">
+    <span id="snack-msg">انجام شد</span>
+    <button id="snack-undo" class="snack-undo" type="button" style="display:none">بازگردانی</button>
+  </div>
+
+  <script>
+    const KEY = 'v2ray_direct_router_v1';
+    const BAD_EXT = new Set(['png','jpg','jpeg','gif','svg','webp','bmp','ico','tiff','psd','ai','raw','avif','mp4','mkv','avi','mov','wmv','webm','flv','3gp','m4v','mp3','wav','aac','ogg','flac','m4a','wma','pdf','doc','docx','xls','xlsx','ppt','pptx','txt','rtf','csv','php','asp','aspx','html','htm','zip','rar','7z','tar','gz','iso','apk','exe','dmg','bin','msi','css','js','mjs','ts','json','xml','yaml','yml','woff','woff2','ttf','eot','map']);
+    const MULTI_TLD = new Set(['co.ir','gov.ir','ac.ir','org.ir','net.ir','id.ir','sch.ir','co.uk','gov.uk','org.uk','ac.uk','me.uk','com.au','net.au','org.au','edu.au','com.tr','gov.tr','org.tr','co.jp','ne.jp','ac.jp','com.br','gov.br','co.nz','net.nz','com.sg','edu.sg']);
+    const GOOD_TLD = new Set(['ir','com','net','org','info','biz','co','io','ai','me','tv','cc','xyz','app','dev','online','site','store','tech','space','website','vip','top','club','live','pro','cloud','fun','host','shop','media','press','news','blog','agency','world','link','today','group','ltd','one','life','icu','wiki','digital','center','guru','zone','network','services','systems','solutions','expert','works','tools','support','bank','gov','edu','int','mil','uk','de','fr','nl','eu','ru','cn','ca','au','jp','ch','se','no','es','it','br','in','tr','ae','sa','qa','kw','om','bh','iq','am','az','ge','pk','af','us','to','la','fm','ly','so','vc','ms','is','cz','pl','ro','gr','fi','dk']);
+
+    let state = { items:[], blocked:[], duplicates:0, preset:'v2rayng', preserveSubdomains:false, includeGeositeIr:false, useComma:true, autoWipe:true, theme:'light' };
+    let undoSnap = null, wipeTo = null, wipeIv = null, snackTo = null, syncing = false;
+    const $ = id => document.getElementById(id);
+    const toFa = n => Number(n).toLocaleString('fa-IR');
+
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+    function load() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) state = Object.assign(state, JSON.parse(raw));
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) state.theme = 'dark';
+      } catch {}
+    }
+
+    function parseHost(raw, keepSub) {
+      if (!raw) return null;
+      const parts = raw.split('.');
+      if (parts.length < 2) return null;
+      const last = parts[parts.length - 1].toLowerCase();
+      const last2 = parts.slice(-2).join('.').toLowerCase();
+      if (BAD_EXT.has(last)) return { blocked: raw };
+      if (!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/.test(raw)) return null;
+      if (MULTI_TLD.has(last2)) return parts.length < 3 ? { blocked: raw } : { domain: keepSub ? raw : parts.slice(-3).join('.') };
+      if (GOOD_TLD.has(last)) return { domain: keepSub ? raw : parts.slice(-2).join('.') };
+      return { blocked: raw };
+    }
+
+    function scan(text, keepSub) {
+      if (!text || !text.trim()) return { domains:[], blocked:[] };
+      const rx = /(?:https?:\/\/|ftp:\/\/|domain:|full:)?(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9-]{2,}(?::\d+)?(?:\/[^\s"'<>),\]]*)?/gi;
+      const hits = text.match(rx) || [], domains = [], blocked = [];
+      for (const tok of hits) {
+        let c = tok.trim().replace(/^[«"'`(\[{<,.:;\s]+|[»"'`)\]}>,.;\s]+$/g, '');
+        let mode = 'domain';
+        if (/^full:/i.test(c)) { mode = 'full'; c = c.slice(5); }
+        else if (/^domain:/i.test(c)) { c = c.slice(7); }
+        c = c.replace(/^(?:https?|ftp|socks5?|wss?):\/\//i, '').split(/[/?#]/)[0].split(':')[0];
+        if (c.includes('@')) c = c.split('@').pop();
+        c = c.toLowerCase().trim();
+        if (c.startsWith('www.')) c = c.slice(4);
+        if (!c || !c.includes('.') || c.startsWith('.') || c.endsWith('.')) continue;
+        const r = parseHost(c, keepSub);
+        if (r && r.domain) domains.push({ domain: r.domain, mode });
+        else if (r && r.blocked) blocked.push(r.blocked);
+      }
+      return { domains, blocked };
+    }
+
+    function commit(silent) {
+      const res = scan($('input-area').value, state.preserveSubdomains);
+      const bSet = new Set(state.blocked);
+      for (const b of res.blocked) if (!bSet.has(b)) { bSet.add(b); state.blocked.unshift(b); }
+      const ex = new Set(state.items.map(i => i.domain)), fresh = [];
+      let dup = 0;
+      for (const e of res.domains) {
+        if (!ex.has(e.domain)) { ex.add(e.domain); fresh.push(e); }
+        else dup++;
+      }
+      state.duplicates += dup;
+      if (fresh.length) state.items = fresh.concat(state.items);
+      $('btn-add-pending').style.display = 'none';
+      save(); render();
+      if (fresh.length) { snack(toFa(fresh.length) + ' دامنه جدید اضافه شد'); scheduleWipe(); }
+      else if (dup) { snack(toFa(dup) + ' دامنه تکراری نادیده گرفته شد'); scheduleWipe(); }
+      else if (res.blocked.length) { snack(toFa(res.blocked.length) + ' مورد غیرمجاز فیلتر شد'); scheduleWipe(); }
+      else if (!silent) snack('دامنه معتبری یافت نشد');
+    }
+
+    function formatOut() {
+      const comma = state.useComma ? ',' : '';
+      if (state.preset === 'xray-json') {
+        const arr = state.includeGeositeIr ? ['geosite:ir'] : [];
+        state.items.forEach(i => arr.push(i.mode + ':' + i.domain));
+        return JSON.stringify({ type:'field', domain:arr, outboundTag:'direct' }, null, 2);
+      }
+      if (state.preset === 'clash') {
+        const out = ['payload:'];
+        if (state.includeGeositeIr) out.push("  - 'GEOSITE,ir'");
+        state.items.forEach(i => out.push("  - '" + (i.mode === 'full' ? 'DOMAIN,' : 'DOMAIN-SUFFIX,') + i.domain + "'"));
+        return out.join('\n');
+      }
+      const lines = state.includeGeositeIr ? ['geosite:ir'] : [];
+      state.items.forEach(i => {
+        if (state.preset === 'v2rayng') lines.push(i.mode + ':' + i.domain);
+        else if (state.preset === 'pair') { lines.push(i.mode + ':' + i.domain); lines.push(i.domain); }
+        else lines.push(i.domain);
+      });
+      if (!lines.length) return '';
+      if (state.preset === 'v2rayng') return state.useComma ? lines.join(',\n') : lines.join('\n');
+      return lines.map(l => l + comma).join('\n');
+    }
+
+    function render() {
+      syncing = true;
+      const txt = formatOut();
+      $('output-area').value = txt;
+      syncing = false;
+      $('stat-unique').textContent = toFa(state.items.length);
+      $('stat-dup').textContent = toFa(state.duplicates);
+      $('stat-blocked').textContent = toFa(state.blocked.length);
+      $('output-summary').textContent = toFa(state.items.length) + ' دامنه یکتا • ' + toFa(txt ? txt.split('\n').length : 0) + ' خط';
+      $('wrap-comma').style.display = (state.preset === 'xray-json' || state.preset === 'clash') ? 'none' : 'inline-flex';
+      document.querySelectorAll('.preset-group .chip').forEach(b => b.classList.toggle('active', b.dataset.preset === state.preset));
+      $('opt-subdomains').checked = state.preserveSubdomains;
+      $('opt-geosite').checked = state.includeGeositeIr;
+      $('opt-autowipe').checked = state.autoWipe;
+      $('opt-comma').checked = state.useComma;
+      renderList(); renderBlocked();
+    }
+
+    function renderList() {
+      const q = $('search-domains').value.trim().toLowerCase();
+      const rows = state.items.filter(i => !q || i.domain.includes(q));
+      $('domain-list').innerHTML = rows.length ? rows.map(i =>
+        '<li class="domain-row"><span class="domain-name">' + i.domain + '</span><div class="row-actions">' +
+        '<button type="button" class="mode-tag ' + (i.mode === 'full' ? 'full' : '') + '" data-toggle="' + i.domain + '">' + i.mode + ':</button>' +
+        '<button type="button" class="del-btn" data-remove="' + i.domain + '">✕</button></div></li>'
+      ).join('') : '<li class="empty-state">موردی وجود ندارد.</li>';
+    }
+
+    function renderBlocked() {
+      $('blocked-list').innerHTML = state.blocked.length ? state.blocked.map(b =>
+        '<li class="domain-row"><span class="domain-name">' + b + '</span><button type="button" class="btn" style="height:28px;padding:0 10px;font-size:12px" data-restore="' + b + '">بازیابی</button></li>'
+      ).join('') : '<li class="empty-state">مورد فیلترشده‌ای وجود ندارد.</li>';
+    }
+
+    function cancelWipe() { clearTimeout(wipeTo); clearInterval(wipeIv); $('timer-bar').style.width = '0%'; $('timer-label').textContent = 'پیست فوری / تایپ با Ctrl+Enter'; }
+    function scheduleWipe() {
+      cancelWipe();
+      if (!state.autoWipe || !$('input-area').value.trim()) return;
+      const t0 = Date.now(), dur = 10000;
+      $('timer-bar').style.width = '100%';
+      wipeIv = setInterval(() => {
+        const left = Math.max(0, dur - (Date.now() - t0));
+        $('timer-bar').style.width = ((left / dur) * 100) + '%';
+        $('timer-label').textContent = 'پاکسازی ورودی در ' + toFa(Math.ceil(left / 1000)) + ' ثانیه';
+      }, 100);
+      wipeTo = setTimeout(() => { cancelWipe(); $('input-area').value = ''; $('btn-add-pending').style.display = 'none'; }, dur);
+    }
+
+    function snack(msg, withUndo) {
+      clearTimeout(snackTo);
+      $('snack-msg').textContent = msg;
+      $('snack-undo').style.display = withUndo ? 'inline-block' : 'none';
+      $('snackbar').classList.add('show');
+      snackTo = setTimeout(() => $('snackbar').classList.remove('show'), withUndo ? 5500 : 2800);
+    }
+
+    function snap() { undoSnap = JSON.stringify({ items:state.items, blocked:state.blocked, duplicates:state.duplicates }); }
+
+    $('input-area').addEventListener('paste', () => setTimeout(() => commit(true), 0));
+    $('input-area').addEventListener('input', () => {
+      cancelWipe();
+      const ex = new Set(state.items.map(i => i.domain));
+      const n = new Set(scan($('input-area').value, state.preserveSubdomains).domains.map(d => d.domain).filter(d => !ex.has(d))).size;
+      $('pending-count').textContent = toFa(n);
+      $('btn-add-pending').style.display = n ? 'inline-flex' : 'none';
+    });
+    $('input-area').addEventListener('keydown', e => {
+      if ((e.ctrlKey ? true : e.metaKey) && e.key === 'Enter') { e.preventDefault(); commit(false); }
+    });
+    $('btn-add-pending').addEventListener('click', () => commit(false));
+
+    $('output-area').addEventListener('input', () => {
+      if (syncing) return;
+      const seen = new Set(), upd = [];
+      for (const e of scan($('output-area').value, true).domains) if (!seen.has(e.domain)) { seen.add(e.domain); upd.push(e); }
+      state.items = upd; save();
+      $('stat-unique').textContent = toFa(state.items.length);
+      renderList();
+    });
+
+    ['dragenter','dragover'].forEach(ev => $('pane-input').addEventListener(ev, e => { e.preventDefault(); $('pane-input').classList.add('dragging'); }));
+    ['dragleave','drop'].forEach(ev => $('pane-input').addEventListener(ev, e => { e.preventDefault(); $('pane-input').classList.remove('dragging'); }));
+    $('pane-input').addEventListener('drop', async e => {
+      const f = e.dataTransfer && e.dataTransfer.files ? e.dataTransfer.files[0] : null;
+      if (!f) return;
+      $('input-area').value = await f.text();
+      commit(false);
+    });
+
+    document.querySelectorAll('.preset-group .chip').forEach(b => b.addEventListener('click', () => { state.preset = b.dataset.preset; save(); render(); }));
+    $('opt-subdomains').addEventListener('change', () => { state.preserveSubdomains = $('opt-subdomains').checked; save(); });
+    $('opt-geosite').addEventListener('change', () => { state.includeGeositeIr = $('opt-geosite').checked; save(); render(); });
+    $('opt-comma').addEventListener('change', () => { state.useComma = $('opt-comma').checked; save(); render(); });
+    $('opt-autowipe').addEventListener('change', () => { state.autoWipe = $('opt-autowipe').checked; if (!state.autoWipe) cancelWipe(); save(); });
+
+    $('tab-code').addEventListener('click', () => { $('tab-code').classList.add('active'); $('tab-list').classList.remove('active'); $('output-area').style.display = 'block'; $('manager-view').classList.remove('active'); });
+    $('tab-list').addEventListener('click', () => { $('tab-list').classList.add('active'); $('tab-code').classList.remove('active'); $('output-area').style.display = 'none'; $('manager-view').classList.add('active'); renderList(); });
+    $('search-domains').addEventListener('input', renderList);
+
+    $('domain-list').addEventListener('click', e => {
+      const t = e.target.closest('[data-toggle]');
+      if (t) { const f = state.items.find(i => i.domain === t.dataset.toggle); if (f) { f.mode = f.mode === 'domain' ? 'full' : 'domain'; save(); render(); } return; }
+      const r = e.target.closest('[data-remove]');
+      if (r) { snap(); state.items = state.items.filter(i => i.domain !== r.dataset.remove); save(); render(); snack(r.dataset.remove + ' حذف شد', true); }
+    });
+
+    const toggleDrawer = o => { $('blocked-drawer').classList.toggle('open', o); $('drawer-backdrop').classList.toggle('open', o); };
+    $('btn-open-blocked').addEventListener('click', () => toggleDrawer(true));
+    $('btn-close-drawer').addEventListener('click', () => toggleDrawer(false));
+    $('drawer-backdrop').addEventListener('click', () => toggleDrawer(false));
+    $('blocked-list').addEventListener('click', e => {
+      const r = e.target.closest('[data-restore]'); if (!r) return;
+      const d = r.dataset.restore;
+      state.blocked = state.blocked.filter(b => b !== d);
+      if (!state.items.some(i => i.domain === d)) state.items.unshift({ domain:d, mode:'domain' });
+      save(); render(); snack(d + ' بازیابی شد');
+    });
+
+    $('btn-copy').addEventListener('click', async () => {
+      const v = $('output-area').value.trim(); if (!v) { snack('خروجی خالی است'); return; }
+      try { await navigator.clipboard.writeText(v); snack('خروجی کپی شد'); } catch { $('output-area').select(); document.execCommand('copy'); snack('خروجی کپی شد'); }
+    });
+    $('btn-download').addEventListener('click', () => {
+      const v = $('output-area').value.trim(); if (!v) { snack('خروجی خالی است'); return; }
+      const ext = state.preset === 'xray-json' ? 'json' : state.preset === 'clash' ? 'yaml' : 'txt';
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], { type:'text/plain;charset=utf-8' }));
+      a.download = 'v2ray-direct-' + state.preset + '.' + ext; a.click(); URL.revokeObjectURL(a.href); snack('فایل ذخیره شد');
+    });
+    $('btn-clear-input').addEventListener('click', () => { $('input-area').value = ''; $('btn-add-pending').style.display = 'none'; cancelWipe(); });
+
+    let raf = null, tHold = 0;
+    const stopHold = () => { cancelAnimationFrame(raf); $('reset-fill').style.transform = 'scaleX(0)'; };
+    $('btn-reset').addEventListener('pointerdown', () => {
+      tHold = performance.now();
+      const tick = now => {
+        const p = Math.min(1, (now - tHold) / 1000);
+        $('reset-fill').style.transform = 'scaleX(' + p + ')';
+        if (p >= 1) { stopHold(); snap(); state.items = []; state.blocked = []; state.duplicates = 0; $('input-area').value = ''; cancelWipe(); save(); render(); snack('تمام لیست پاکسازی شد', true); return; }
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    });
+    ['pointerup','pointerleave','pointercancel'].forEach(ev => $('btn-reset').addEventListener(ev, stopHold));
+
+    $('snack-undo').addEventListener('click', () => {
+      if (!undoSnap) return;
+      const s = JSON.parse(undoSnap); state.items = s.items; state.blocked = s.blocked; state.duplicates = s.duplicates; undoSnap = null; save(); render(); snack('بازگردانی شد');
+    });
+    $('btn-theme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', state.theme); save(); });
+    $('btn-sample').addEventListener('click', () => {
+      $('input-area').value = '[https://clients.netafraz.com/clientarea.php?id=347](https://clients.netafraz.com/clientarea.php?id=347)\ndomain:cropped-1.png\navatar.jpg\n"domain:aparatsport.ir", "varzesh3.com"\nbmi.ir, telewebion.net, cafebazaar.ir, myket.ir, soft98.ir';
+      commit(false);
+    });
+
+    load(); document.documentElement.setAttribute('data-theme', state.theme); render();
+  </script>
+</body>
+</html>
