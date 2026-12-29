@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <title>مسیریاب دایرکت V2Ray</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a73e8'/%3E%3Cpath d='M18 33h19m0 0-7-7m7 7-7 7M46 20v24' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-  <link href="[https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap)" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231a73e8'/%3E%3Cpath d='M18 33h19m0 0-7-7m7 7-7 7M46 20v24' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg:#fff; --s1:#f8f9fa; --s2:#f1f3f4; --acc:#e8f0fe; --dng-bg:#fce8e6; --wrn-bg:#fef7e0;
@@ -361,7 +361,7 @@
       $('btn-add-pending').style.display = n ? 'inline-flex' : 'none';
     });
     $('input-area').addEventListener('keydown', e => {
-      if ((e.ctrlKey ? true : e.metaKey) && e.key === 'Enter') { e.preventDefault(); commit(false); }
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); commit(false); }
     });
     $('btn-add-pending').addEventListener('click', () => commit(false));
 
@@ -444,7 +444,7 @@
     });
     $('btn-theme').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', state.theme); save(); });
     $('btn-sample').addEventListener('click', () => {
-      $('input-area').value = '[https://clients.netafraz.com/clientarea.php?id=347](https://clients.netafraz.com/clientarea.php?id=347)\ndomain:cropped-1.png\navatar.jpg\n"domain:aparatsport.ir", "varzesh3.com"\nbmi.ir, telewebion.net, cafebazaar.ir, myket.ir, soft98.ir';
+      $('input-area').value = 'https://clients.netafraz.com/clientarea.php?id=347\ndomain:cropped-1.png\navatar.jpg\n"domain:aparatsport.ir", "varzesh3.com"\nbmi.ir, telewebion.net, cafebazaar.ir, myket.ir, soft98.ir';
       commit(false);
     });
 
